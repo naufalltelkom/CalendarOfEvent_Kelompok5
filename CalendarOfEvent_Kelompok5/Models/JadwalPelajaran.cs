@@ -1,29 +1,43 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CalendarOfEvent_Kelompok5.Models
 {
-    public class JadwalPelajaran
+    public class JadwalPelajaran : AgendaBase
     {
-        public int Id { get; set; }
+        [Required]
+        public string Kelas { get; set; } = string.Empty;
 
-        public string Kelas { get; set; }
-
-        public string Hari { get; set; }
-
-        public string NamaMapel { get; set; }
-
-        public string Guru { get; set; }
-
-        public string Ruangan { get; set; }
+        [Required]
+        public string Hari { get; set; } = string.Empty;
 
         public TimeSpan JamMulai { get; set; }
 
         public TimeSpan JamSelesai { get; set; }
 
-        public string Status { get; set; }
+        public string Status { get; set; } = "Aktif";
+
+        // Foreign Key -> MataPelajarans
+        public int MataPelajaranId { get; set; }
+
+        [ForeignKey(nameof(MataPelajaranId))]
+        public MataPelajaran? MataPelajaran { get; set; }
+
+        // Foreign Key -> Ruangans
+        public int RuanganId { get; set; }
+
+        [ForeignKey(nameof(RuanganId))]
+        public Ruangan? Ruangan { get; set; }
+
+        public override string GetLabelTipe() => "Jadwal Reguler";
+
+        public override string GetRingkasan()
+        {
+            string mapel = MataPelajaran?.NamaMapel ?? "-";
+            string guru = MataPelajaran?.NamaGuru ?? "-";
+            string ruang = Ruangan?.NamaRuangan ?? "-";
+            return $"[{Hari} {JamMulai:hh\\:mm}-{JamSelesai:hh\\:mm}] {Kelas} | {mapel} ({guru}) | Ruang: {ruang}";
+        }
     }
 }

@@ -3,8 +3,9 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
-# SQLite database (dibuat otomatis saat runtime, jangan di-commit)
+# SQLite database (kecuali database/CalendarOfEvent.db untuk pengumpulan GitHub)
 *.db
+!database/CalendarOfEvent.db
 *.db-shm
 *.db-wal
 
